@@ -10,8 +10,8 @@
 A full-stack, dual-interface **Hotel Management System** built around a centralized, normalized **PostgreSQL** database (`gotham_hotel_db`). Both the **PyQt6 Desktop Application** (for reception and administration) and the **Flask Web Portal & REST API** (for online guest bookings and remote admin operations) share a single database access layer (`database/connector.py`) to keep room availability, bookings, billing, and reports consistent in real time.
 
 > **Course:** Database Systems — University Final Project  
-> **Institution:** [Your University Name]  
-> **Term:** [Semester / Year, e.g., Fall 2026]
+> **Institution:** Islamia University Bahawalpur  
+> **Term:** 3rd Semester
 
 ---
 
