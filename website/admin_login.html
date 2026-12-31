@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — Gotham Hotel</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-body">
+    <video class="bg-video-full" autoplay muted loop playsinline>
+        <source src="/assets/hotel_bg.mp4" type="video/mp4">
+    </video>
+    <div class="bg-video-scrim"></div>
+
+    <main class="login-card">
+        <h1 class="login-title">ADMIN LOGIN</h1>
+        <p class="login-subtitle">Welcome Back to Gotham Hotel</p>
+
+        <div id="loginError" class="alert-box alert-danger hidden"></div>
+
+        <form id="adminLoginForm" class="login-stack" novalidate>
+            <div class="form-group">
+                <label class="form-label" for="username">USERNAME</label>
+                <input type="text" id="username" class="form-control" placeholder="Enter your username" autocomplete="username" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">PASSWORD</label>
+                <input type="password" id="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" id="loginSubmitBtn" class="btn btn-primary">LOGIN</button>
+        </form>
+
+        <div class="login-footer-links">
+            <a href="/" class="link-gold">&larr; Back to Website</a>
+            <button type="button" id="forgotPasswordBtn" class="link-gold">Forgot Password?</button>
+        </div>
+    </main>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/admin_login.js"></script>
+</body>
+</html>

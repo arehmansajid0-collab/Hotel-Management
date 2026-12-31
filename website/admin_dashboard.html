@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Gotham Hotel</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="admin-header-banner">
+        <video autoplay muted loop playsinline>
+            <source src="/assets/admin_bg.mp4" type="video/mp4">
+        </video>
+        <div class="container admin-header-inner">
+            <div>
+                <h1 class="admin-title">GOTHAM HOTEL</h1>
+                <p class="admin-sub">Admin Dashboard &nbsp;|&nbsp; Hotel Management System</p>
+            </div>
+            <div class="admin-user-bar">
+                <span class="admin-pill" id="adminIdentity">Loading admin...</span>
+                <a href="/" class="btn btn-secondary btn-sm">View Website</a>
+                <button type="button" id="logoutBtn" class="btn btn-danger btn-sm">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- KPI Summary Row -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Rooms</div>
+                    <div class="kpi-value" id="kpiTotalRooms">--</div>
+                    <div class="kpi-meta" id="kpiRoomBreakdown">Available: -- | Occupied: --</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Registered Customers</div>
+                    <div class="kpi-value" id="kpiTotalCustomers">--</div>
+                    <div class="kpi-meta">Guest records in PostgreSQL</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Staff Employees</div>
+                    <div class="kpi-value" id="kpiTotalEmployees">--</div>
+                    <div class="kpi-meta" id="kpiActiveEmployees">Active: --</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Active Bookings</div>
+                    <div class="kpi-value" id="kpiActiveBookings">--</div>
+                    <div class="kpi-meta" id="kpiTotalBookings">Total bookings: --</div>
+                </div>
+            </section>
+
+            <!-- Section Tabs -->
+            <div class="tabs-bar" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="rooms">Manage Rooms</button>
+                <button type="button" class="tab-btn" data-tab="customers">Manage Customers</button>
+                <button type="button" class="tab-btn" data-tab="employees">Manage Employees</button>
+                <button type="button" class="tab-btn" data-tab="bookings">Bookings &amp; Front Desk</button>
+            </div>
+
+            <!-- ================= ROOMS PANEL ================= -->
+            <section id="panel-rooms" class="tab-panel active">
+                <div class="panel-toolbar">
+                    <div class="toolbar-left">
+                        <input type="search" id="roomSearch" class="form-control search-input" placeholder="Search room number, type, status...">
+                        <select id="roomStatusFilter" class="form-control filter-select">
+                            <option value="ALL">All Statuses</option>
+                            <option value="Available">Available</option>
+                            <option value="Occupied">Occupied</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+                        <button type="button" id="refreshRoomsAdminBtn" class="btn btn-secondary btn-sm">Refresh</button>
+                    </div>
+                    <button type="button" id="openAddRoomBtn" class="btn btn-primary">+ Add New Room</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Room No.</th>
+                                <th>Room Type</th>
+                                <th>Price / Night</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roomsTableBody">
+                            <tr><td colspan="5" class="empty-cell">Loading rooms...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ================= CUSTOMERS PANEL ================= -->
+            <section id="panel-customers" class="tab-panel">
+                <div class="panel-toolbar">
+                    <div class="toolbar-left">
+                        <input type="search" id="customerSearch" class="form-control search-input" placeholder="Search ID, name, phone, email, CNIC...">
+                        <button type="button" id="refreshCustomersAdminBtn" class="btn btn-secondary btn-sm">Refresh</button>
+                    </div>
+                    <button type="button" id="openAddCustomerBtn" class="btn btn-primary">+ Add New Customer</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Full Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                                <th>ID Proof</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                            <tr><td colspan="7" class="empty-cell">Loading customers...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ================= EMPLOYEES PANEL ================= -->
+            <section id="panel-employees" class="tab-panel">
+                <div class="panel-toolbar">
+                    <div class="toolbar-left">
+                        <input type="search" id="employeeSearch" class="form-control search-input" placeholder="Search ID, name, position, email...">
+                        <select id="employeeStatusFilter" class="form-control filter-select">
+                            <option value="ALL">All Statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                        <button type="button" id="refreshEmployeesAdminBtn" class="btn btn-secondary btn-sm">Refresh</button>
+                    </div>
+                    <button type="button" id="openAddEmployeeBtn" class="btn btn-primary">+ Add New Employee</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Full Name</th>
+                                <th>Position</th>
+                                <th>Join Date</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeesTableBody">
+                            <tr><td colspan="8" class="empty-cell">Loading employees...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ================= BOOKINGS PANEL ================= -->
+            <section id="panel-bookings" class="tab-panel">
+                <div class="panel-toolbar">
+                    <div class="toolbar-left">
+                        <input type="search" id="bookingSearch" class="form-control search-input" placeholder="Search booking ID, guest, room, status...">
+                        <button type="button" id="refreshBookingsAdminBtn" class="btn btn-secondary btn-sm">Refresh</button>
+                    </div>
+                    <a href="/booking" class="btn btn-primary">+ New Online Booking</a>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Room</th>
+                                <th>Check-In</th>
+                                <th>Check-Out</th>
+                                <th>Nights</th>
+                                <th>Status</th>
+                                <th>Front Desk Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <tr><td colspan="8" class="empty-cell">Loading bookings...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ================= ROOM MODAL (ADD / EDIT) ================= -->
+    <div id="roomModal" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="roomModalTitle">Add Room</h3>
+                <button type="button" class="modal-close" data-close-modal="roomModal">&times;</button>
+            </div>
+            <form id="roomForm" novalidate>
+                <input type="hidden" id="roomFormMode" value="add">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="modalRoomNumber">Room Number *</label>
+                        <input type="text" id="modalRoomNumber" class="form-control" maxlength="10" placeholder="e.g. 105 or A103" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modalRoomType">Room Type *</label>
+                        <select id="modalRoomType" class="form-control" required>
+                            <option value="Single">Single</option>
+                            <option value="Double">Double</option>
+                            <option value="Deluxe">Deluxe</option>
+                            <option value="Suite">Suite</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modalRoomPrice">Price per Night (PKR) *</label>
+                        <input type="number" id="modalRoomPrice" class="form-control" min="1" step="0.01" placeholder="e.g. 8500" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modalRoomStatus">Status *</label>
+                        <select id="modalRoomStatus" class="form-control" required>
+                            <option value="Available">Available</option>
+                            <option value="Occupied">Occupied</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-modal="roomModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveRoomBtn">Save Room</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= CUSTOMER MODAL (ADD / EDIT) ================= -->
+    <div id="customerModal" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="customerModalTitle">Edit Customer</h3>
+                <button type="button" class="modal-close" data-close-modal="customerModal">&times;</button>
+            </div>
+            <form id="customerForm" novalidate>
+                <input type="hidden" id="customerFormMode" value="add">
+                <input type="hidden" id="modalCustomerId" value="">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label class="form-label" for="modalCustomerName">Full Name *</label>
+                        <input type="text" id="modalCustomerName" class="form-control" maxlength="60" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modalCustomerPhone">Phone Number *</label>
+                        <input type="tel" id="modalCustomerPhone" class="form-control" maxlength="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modalCustomerEmail">Email *</label>
+                        <input type="email" id="modalCustomerEmail" class="form-control" maxlength="100" required>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label" for="modalCustomerAddress">Address *</label>
+                        <input type="text" id="modalCustomerAddress" class="form-control" maxlength="150" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modalCustomerIdType">ID Type *</label>
+                        <select id="modalCustomerIdType" class="form-control" required>
+                            <option value="CNIC">CNIC</option>
+                            <option value="Passport">Passport</option>
+                            <option value="Driver License">Driver License</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modalCustomerIdNumber">ID Number *</label>
+                        <input type="text" id="modalCustomerIdNumber" class="form-control" maxlength="20" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-modal="customerModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveCustomerBtn">Save Customer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= EMPLOYEE MODAL (ADD / EDIT) ================= -->
+    <div id="employeeModal" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="employeeModalTitle">Add Employee</h3>
+                <button type="button" class="modal-close" data-close-modal="employeeModal">&times;</button>
+            </div>
+            <form id="employeeForm" novalidate>
+                <input type="hidden" id="employeeFormMode" value="add">
+                <input type="hidden" id="modalEmployeeId" value="">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label class="form-label" for="modalEmployeeName">Full Name *</label>
+                        <input type="text" id="modalEmployeeName" class="form-control" maxlength="60" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modalEmployeePosition">Position *</label>
+                        <select id="modalEmployeePosition" class="form-control" required>
+                            <option value="Manager">Manager</option>
+                            <option value="Receptionist">Receptionist</option>
+                            <option value="Cleaner">Cleaner</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modalEmployeeJoinDate">Join Date *</label>
+                        <input type="date" id="modalEmployeeJoinDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modalEmployeePhone">Phone Number *</label>
+                        <input type="tel" id="modalEmployeePhone" class="form-control" maxlength="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modalEmployeeStatus">Status *</label>
+                        <select id="modalEmployeeStatus" class="form-control" required>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label" for="modalEmployeeEmail">Email *</label>
+                        <input type="email" id="modalEmployeeEmail" class="form-control" maxlength="100" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-modal="employeeModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveEmployeeBtn">Save Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= DELETE CONFIRMATION MODAL ================= -->
+    <div id="deleteModal" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="deleteModalTitle">Confirm Deletion</h3>
+                <button type="button" class="modal-close" data-close-modal="deleteModal">&times;</button>
+            </div>
+            <div id="deleteModalMessage"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-close-modal="deleteModal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/admin_dashboard.js"></script>
+</body>
+</html>

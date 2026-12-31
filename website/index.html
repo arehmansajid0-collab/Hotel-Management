@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gotham Hotel — Luxury Stays &amp; Online Booking</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="brand">
+                <span class="brand-title" id="navHotelName">GOTHAM HOTEL</span>
+                <span class="brand-sub">Luxury Hospitality &amp; Suites</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#rooms" class="nav-link">Rooms &amp; Suites</a>
+                <a href="#amenities" class="nav-link">Amenities</a>
+                <a href="#lookup" class="nav-link">Check Booking</a>
+                <a href="/booking" class="btn btn-primary btn-sm">Book Online</a>
+                <a href="/admin/login" class="btn btn-secondary btn-sm">Admin Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="/assets/hotel_bg.mp4" type="video/mp4">
+            </video>
+            <div class="hero-scrim"></div>
+            <div class="hero-content">
+                <span class="hero-badge">Five-Star Comfort &amp; Timeless Elegance</span>
+                <h1 class="hero-title" id="heroHotelName">GOTHAM HOTEL</h1>
+                <p class="hero-subtitle">
+                    Experience refined hospitality, thoughtfully appointed suites, and seamless online room reservations in the heart of the city.
+                </p>
+                <div class="hero-actions">
+                    <a href="/booking" class="btn btn-primary">Reserve a Room Online</a>
+                    <a href="#rooms" class="btn btn-glow">Explore Suites</a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <div class="hero-stat-value" id="statAvailableCount">--</div>
+                        <div class="hero-stat-label">Rooms Available Now</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-value" id="statCheckIn">14:00</div>
+                        <div class="hero-stat-label">Standard Check-In</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-value" id="statCheckOut">12:00</div>
+                        <div class="hero-stat-label">Standard Check-Out</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rooms" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-eyebrow">Live Room Availability</div>
+                    <h2 class="section-title">Rooms &amp; Signature Suites</h2>
+                    <p class="section-subtitle">
+                        Live rates and real-time room availability synchronized directly with our hotel database.
+                    </p>
+                </div>
+                <div id="roomsGrid" class="grid-4">
+                    <div class="card">Loading room inventory...</div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="gold-divider container">
+
+        <section id="amenities" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-eyebrow">Guest Experience</div>
+                    <h2 class="section-title">Designed For Effortless Stays</h2>
+                    <p class="section-subtitle">
+                        Every stay includes attentive service, modern conveniences, and instant reservation confirmation.
+                    </p>
+                </div>
+                <div class="grid-3">
+                    <article class="amenity-card">
+                        <div class="amenity-icon">&#9733;</div>
+                        <h3 class="amenity-title">24/7 Front Desk &amp; Concierge</h3>
+                        <p class="amenity-text">Dedicated reception staff ready to assist with check-ins, room requests, and city guidance around the clock.</p>
+                    </article>
+                    <article class="amenity-card">
+                        <div class="amenity-icon">&#127869;</div>
+                        <h3 class="amenity-title">Fine Dining &amp; Room Service</h3>
+                        <p class="amenity-text">Curated international and local cuisine served fresh in our dining lounge or delivered straight to your suite.</p>
+                    </article>
+                    <article class="amenity-card">
+                        <div class="amenity-icon">&#128274;</div>
+                        <h3 class="amenity-title">Secure Digital Key Access</h3>
+                        <p class="amenity-text">Modern key-card security, monitored premises, and fast verified check-in using CNIC, Passport, or Driver License.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="lookup" class="section">
+            <div class="container">
+                <div class="lookup-box">
+                    <div class="section-eyebrow">Guest Services</div>
+                    <h2 class="form-title">Check Your Reservation Status</h2>
+                    <p class="form-hint">Already booked with Gotham Hotel? Enter your Booking ID (e.g. B001) to view live reservation details.</p>
+                    <form id="lookupForm" class="lookup-form">
+                        <input type="text" id="lookupBookingId" class="form-control" placeholder="Enter Booking ID (e.g. B001)" maxlength="15" required>
+                        <button type="submit" class="btn btn-primary">Find Booking</button>
+                    </form>
+                    <div id="lookupResult" class="lookup-result"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <div class="brand-title" id="footerHotelName">GOTHAM HOTEL</div>
+                <p class="footer-meta">Contact: <span id="footerEmail">info@gothamhotel.com</span></p>
+            </div>
+            <div class="nav-links">
+                <a href="/booking" class="nav-link">Online Booking</a>
+                <a href="/admin/login" class="nav-link">Admin Login</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Room Booking &amp; Guest Registration — Gotham Hotel</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="brand">
+                <span class="brand-title">GOTHAM HOTEL</span>
+                <span class="brand-sub">Online Guest Registration</span>
+            </a>
+            <nav class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/booking" class="nav-link active">Book Online</a>
+                <a href="/admin/login" class="btn btn-secondary btn-sm">Admin Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="split-page">
+        <!-- Left side: Rounded video card matching add_customer.py -->
+        <aside class="video-panel">
+            <div class="video-frame">
+                <video id="customerVideo" autoplay muted loop playsinline>
+                    <source src="/assets/customer.mp4" type="video/mp4">
+                </video>
+                <div id="customerVideoFallback" class="video-fallback">
+                    <strong>Gotham Hotel</strong>
+                    <p>Place <code>customer.mp4</code> inside the <code>assets</code> folder to display the guest video.</p>
+                </div>
+            </div>
+            <div class="video-caption">
+                <h2>GOTHAM HOTEL</h2>
+                <p>Guest Onboarding &amp; Online Room Registration</p>
+            </div>
+        </aside>
+
+        <!-- Right side: Customer Registration & Room Reservation Form -->
+        <section class="card">
+            <h1 class="form-title">New Customer &amp; Room Booking Form</h1>
+            <p class="form-hint">All fields marked with * are required. Your room is reserved instantly upon submission.</p>
+
+            <form id="bookingForm" novalidate>
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label class="form-label" for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" class="form-control" maxlength="60" placeholder="Enter full legal name" required>
+                        <span class="field-error" id="errFullName"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" class="form-control" maxlength="20" placeholder="+92 300 1234567" required>
+                        <span class="field-error" id="errPhone"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email *</label>
+                        <input type="email" id="email" class="form-control" maxlength="100" placeholder="guest@example.com" required>
+                        <span class="field-error" id="errEmail"></span>
+                    </div>
+
+                    <div class="form-group full">
+                        <label class="form-label" for="address">Address *</label>
+                        <input type="text" id="address" class="form-control" maxlength="150" placeholder="Street address, city" required>
+                        <span class="field-error" id="errAddress"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="idType">ID Type *</label>
+                        <select id="idType" class="form-control" required>
+                            <option value="CNIC">CNIC</option>
+                            <option value="Passport">Passport</option>
+                            <option value="Driver License">Driver License</option>
+                        </select>
+                        <span class="field-error" id="errIdType"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="idNumber">ID Number *</label>
+                        <input type="text" id="idNumber" class="form-control" maxlength="15" placeholder="e.g. 31202-1234567-1" required>
+                        <span class="field-error" id="errIdNumber"></span>
+                    </div>
+                </div>
+
+                <!-- Room Reservation Section -->
+                <div class="form-section-head">
+                    <h2 class="form-section-title">Room Reservation</h2>
+                    <label class="booking-id-pill" for="bookingIdPreview">
+                        Booking ID:
+                        <input type="text" id="bookingIdPreview" class="form-control" readonly placeholder="Auto-generated">
+                    </label>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label class="form-label" for="roomSelect">Select Available Room *</label>
+                        <div class="input-row">
+                            <select id="roomSelect" class="form-control" required>
+                                <option value="">Loading available rooms...</option>
+                            </select>
+                            <button type="button" id="refreshRoomsBtn" class="btn btn-secondary">Refresh</button>
+                        </div>
+                        <span class="field-error" id="errRoom"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="checkInDate">Check-In Date *</label>
+                        <input type="date" id="checkInDate" class="form-control" required>
+                        <span class="field-error" id="errCheckIn"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="checkOutDate">Check-Out Date *</label>
+                        <input type="date" id="checkOutDate" class="form-control" required>
+                        <span class="field-error" id="errCheckOut"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="numGuests">No. of Guests</label>
+                        <input type="number" id="numGuests" class="form-control" min="1" max="10" value="1">
+                        <span class="field-error" id="errGuests"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="remarks">Special Requests (Optional)</label>
+                        <input type="text" id="remarks" class="form-control" maxlength="120" placeholder="e.g. Early check-in, extra pillow">
+                        <span class="field-error" id="errRemarks"></span>
+                    </div>
+                </div>
+
+                <div class="estimate-bar">
+                    <span id="estimateBreakdown">Select a room and dates to see estimated stay total.</span>
+                    <span class="estimate-total" id="estimateTotal">PKR 0.00</span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="clearBookingBtn" class="btn btn-secondary">Clear</button>
+                    <button type="submit" id="submitBookingBtn" class="btn btn-primary">Save &amp; Reserve Room</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="confirmModal" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Reservation Confirmed</h3>
+                <button type="button" class="modal-close" id="closeConfirmModal">&times;</button>
+            </div>
+            <div id="confirmModalBody"></div>
+            <div class="modal-footer">
+                <a href="/" class="btn btn-secondary">Back to Home</a>
+                <button type="button" class="btn btn-primary" id="okConfirmModal">Book Another Room</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/booking.js"></script>
+</body>
+</html>
